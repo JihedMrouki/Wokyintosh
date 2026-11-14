@@ -31,7 +31,7 @@ struct NowPlayingData: Codable {
 private let appleScriptExecQueue = DispatchQueue(label: "wokyintosh.appleScript.exec")
 
 /// Opt-in diagnostics. Off by default; enable with
-/// `defaults write com.salarfarahani.wokyintosh debugLog -bool YES`
+/// `defaults write com.jihedmrouki.wokyintosh debugLog -bool YES`
 /// or by launching with `WOKY_DEBUG=1`. Writes to
 /// `~/Library/Logs/Wokyintosh/debug.log`, capped at 1 MB (rotated once).
 private let debugLogEnabled: Bool =

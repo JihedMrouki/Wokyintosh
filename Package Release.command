@@ -6,13 +6,14 @@ ROOT="$PWD"
 BUILD_SCRIPT="$ROOT/Build Wokyintosh.command"
 APP="$ROOT/build/Wokyintosh.app"
 DIST="$ROOT/dist"
-OUT="$DIST/Wokyintosh-1.0.0-macOS.zip"
+VERSION="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$ROOT/Wokyintosh/Info.plist")"
+OUT="$DIST/Wokyintosh-$VERSION-macOS.zip"
 
 # Create dist immediately so its presence does not depend on the build.
 mkdir -p "$DIST"
 
 echo ""
-echo "Wokyintosh 1.0 — GitHub Release Packager"
+echo "Wokyintosh $VERSION — GitHub Release Packager"
 echo "========================================="
 echo ""
 echo "Project:"

@@ -56,6 +56,8 @@ echo "Assembling app bundle…"
 
 cp "$SRC/Info.plist" "$CONTENTS/Info.plist"
 cp "$SRC/Resources/AppIcon.icns" "$RESOURCES/AppIcon.icns"
+# MIT requires the license notice to travel with every copy of the app.
+cp "$ROOT/LICENSE" "$RESOURCES/LICENSE"
 cp "$SRC/Resources/index.html" "$RESOURCES/Resources/index.html"
 cp "$SRC/Resources/style.css" "$RESOURCES/Resources/style.css"
 cp "$SRC/Resources/app.js" "$RESOURCES/Resources/app.js"

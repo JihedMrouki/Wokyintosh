@@ -7,6 +7,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     private var bridge: NativeBridge!
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        migrateSettingsFromOriginalBundle()
         buildMainMenu()
 
         let configuration = WKWebViewConfiguration()
@@ -87,6 +88,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         true
+    }
+
+    /// The app used to ship as com.salarfarahani.wokyintosh. Carry the saved
+    /// dashboard choices over once, so the new bundle id does not reset them.
+    private func migrateSettingsFromOriginalBundle() {
+        let defaults = UserDefaults.standard
+        let migratedKey = "migratedFromOriginalBundle"
+        guard !defaults.bool(forKey: migratedKey) else { return }
+        defaults.set(true, forKey: migratedKey)
+
+        guard let original = UserDefaults(suiteName: "com.salarfarahani.wokyintosh") else { return }
+        for key in ["wokyTheme", "wokyDesign", "wokyClock"] where defaults.object(forKey: key) == nil {
+            if let value = original.string(forKey: key) {
+                defaults.set(value, forKey: key)
+            }
+        }
     }
 
     private func showFatal(_ message: String) {

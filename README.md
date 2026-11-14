@@ -8,7 +8,7 @@
 
 A small native macOS dashboard for a stack of live media sources, local weather, system stats, and Claude Code / OpenCode usage — designed to feel at home on a retro Mac-inspired setup.
 
-[**Download Wokyintosh 1.0.0**](https://github.com/SalarFarahani/Wokyintosh/releases/tag/v1.0.0)
+[**Download the latest release**](https://github.com/JihedMrouki/Wokyintosh/releases/latest)
 
 </div>
 
@@ -18,7 +18,11 @@ A small native macOS dashboard for a stack of live media sources, local weather,
 
 ---
 
-## Why I built Wokyintosh
+## About this fork
+
+Wokyintosh was created by [Salar Farahani](https://github.com/SalarFarahani/Wokyintosh), who released it as open source under the MIT License. This fork, maintained by Jihed Mrouki, builds on that work with version 1.1: stacked media cards for every source, Claude Code and OpenCode usage, the weather card and new themes, plus reliability fixes and a Swift package with unit tests. See the [changelog](CHANGELOG.md).
+
+### The original story, in Salar's words
 
 After several months of owning a **Wokyis M5 Retro Dock Station**, I still couldn't find the dashboard/widget I actually wanted for its display — not even a paid one.
 
@@ -51,13 +55,13 @@ It started as a personal project for my M5 Retro Dock Station, but I decided to 
 
 ### Latest release
 
-**[Download Wokyintosh 1.0.0](https://github.com/SalarFarahani/Wokyintosh/releases/tag/v1.0.0)**
+**[Download the latest release](https://github.com/JihedMrouki/Wokyintosh/releases/latest)**
 
 Requires **macOS 13 Ventura or later**.
 
 ### Installation
 
-1. Download `Wokyintosh-1.0.0-macOS.zip` from the latest release.
+1. Download `Wokyintosh-<version>-macOS.zip` from the latest release.
 2. Extract the ZIP.
 3. Move `Wokyintosh.app` to your Applications folder.
 4. Open Wokyintosh.
@@ -126,7 +130,7 @@ The build uses Swift Package Manager (`Package.swift`) through Apple's Command L
 
 Local builds are signed with a self-signed "Wokyintosh Local Signing" certificate that the build script creates on first run, in its own keychain (`~/Library/Keychains/wokyintosh-dev-signing.keychain-db`). A stable signature means macOS keeps Wokyintosh's Automation, Accessibility and Location permissions across rebuilds. To sign with your own certificate instead, set `WOKY_SIGN_IDENTITY`. `Package Release.command` signs ad-hoc unless you do.
 
-To turn on diagnostics, run `defaults write com.salarfarahani.wokyintosh debugLog -bool YES` and relaunch. The log is written to `~/Library/Logs/Wokyintosh/debug.log`.
+To turn on diagnostics, run `defaults write com.jihedmrouki.wokyintosh debugLog -bool YES` and relaunch. The log is written to `~/Library/Logs/Wokyintosh/debug.log`.
 
 ## Built with
 
@@ -152,18 +156,18 @@ Some ideas for future versions:
 
 Found a bug or have an idea?
 
-Use [GitHub Issues](https://github.com/SalarFarahani/Wokyintosh/issues).
+Use [GitHub Issues](https://github.com/JihedMrouki/Wokyintosh/issues).
 
 Bug reports, feature requests, and suggestions are welcome.
 
 ## License
 
-Wokyintosh is released under the [MIT License](LICENSE).
+Wokyintosh is released under the [MIT License](LICENSE). The original copyright notice by Salar Farahani is kept, as the license requires.
 
 ---
 
 <div align="center">
 
-Made for macOS by **Salar Farahani**
+Maintained by **Jihed Mrouki** · Originally created by **[Salar Farahani](https://github.com/SalarFarahani/Wokyintosh)**
 
 </div>

@@ -21,7 +21,7 @@
 
 ### Fixed
 - Browser tabs in Chrome, Arc, Edge, Brave and other Chromium browsers are tracked by their stable tab id instead of their window/tab position. Opening or closing tabs no longer duplicates a video's card or sends controls to the wrong tab.
-- The debug log is off by default. Turn it on with `defaults write com.salarfarahani.wokyintosh debugLog -bool YES` or `WOKY_DEBUG=1`. It is written to `~/Library/Logs/Wokyintosh/debug.log` and capped at 1 MB.
+- The debug log is off by default. Turn it on with `defaults write com.jihedmrouki.wokyintosh debugLog -bool YES` or `WOKY_DEBUG=1`. It is written to `~/Library/Logs/Wokyintosh/debug.log` and capped at 1 MB.
 - A browser whose Automation access was denied is retried once a minute, not on every poll.
 - Music artwork lookups that time out are retried after a minute instead of staying blank for the whole session.
 - Browser audio detection measures the sound level correctly.
@@ -30,6 +30,7 @@
 - Local builds keep their macOS permissions across rebuilds. They are signed with a stable, self-signed local certificate instead of an ad-hoc signature.
 
 ### Developer
+- New bundle identifier `com.jihedmrouki.wokyintosh`. Saved settings (theme, design, clock) are carried over from the original app on first launch; macOS permissions have to be granted once more.
 - The code builds as a Swift package (`Package.swift`). Pure logic (usage pricing, Claude Code and OpenCode transcript parsing, browser control targets, media URL helpers) lives in a `WokyintoshCore` library with unit tests (`swift test`).
 - GitHub Actions builds and tests every push and pull request.
 
