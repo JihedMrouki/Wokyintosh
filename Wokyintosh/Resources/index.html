@@ -19,76 +19,152 @@
   <div class="crt-scan"></div>
   <div class="crt-vignette"></div>
 
-  <header class="top">
+  <div class="layout">
     <section class="time-block">
       <div id="time" class="time">--:--</div>
+
+      <div id="flip" class="flip-clock" aria-hidden="true">
+        <div class="flip-card" data-slot="h1">
+          <div class="flip-half flip-upper"><span>0</span></div>
+          <div class="flip-half flip-lower"><span>0</span></div>
+          <div class="flip-half flip-drop"><span>0</span></div>
+          <div class="flip-half flip-rise"><span>0</span></div>
+        </div>
+        <div class="flip-card" data-slot="h2">
+          <div class="flip-half flip-upper"><span>0</span></div>
+          <div class="flip-half flip-lower"><span>0</span></div>
+          <div class="flip-half flip-drop"><span>0</span></div>
+          <div class="flip-half flip-rise"><span>0</span></div>
+        </div>
+        <div class="flip-colon"><i></i><i></i></div>
+        <div class="flip-card" data-slot="m1">
+          <div class="flip-half flip-upper"><span>0</span></div>
+          <div class="flip-half flip-lower"><span>0</span></div>
+          <div class="flip-half flip-drop"><span>0</span></div>
+          <div class="flip-half flip-rise"><span>0</span></div>
+        </div>
+        <div class="flip-card" data-slot="m2">
+          <div class="flip-half flip-upper"><span>0</span></div>
+          <div class="flip-half flip-lower"><span>0</span></div>
+          <div class="flip-half flip-drop"><span>0</span></div>
+          <div class="flip-half flip-rise"><span>0</span></div>
+        </div>
+      </div>
+
       <div id="date" class="date">—</div>
     </section>
 
     <section class="weather-card classic-box">
       <div id="weather-icon" class="weather-icon"></div>
-      <div>
+      <div class="weather-body">
         <div id="weather-temp" class="weather-temp">--°C</div>
-        <div id="weather-text" class="weather-text">Loading...</div>
+        <div id="weather-text" class="weather-text">Loading…</div>
         <div id="location-name" class="weather-location">LOCAL</div>
       </div>
     </section>
-  </header>
 
-  <div class="separator"></div>
-
-  <section class="music-card classic-box">
-    <div class="album-frame">
-      <img id="artwork" class="artwork hidden" alt="">
-      <div id="fallback-art" class="fallback-art">
-        <div class="fallback-moon"></div>
-        <div class="fallback-city"></div>
-        <div class="fallback-road"></div>
+    <section class="media-area">
+      <div class="stack-nav">
+        <button id="stack-prev" class="nav-btn" type="button" title="Previous source">▲</button>
+        <div id="stack-dots" class="stack-dots"></div>
+        <button id="stack-next" class="nav-btn" type="button" title="Next source">▼</button>
       </div>
-      <div class="art-dither"></div>
-    </div>
+      <div id="stack" class="stack"></div>
+    </section>
 
-    <div class="music-info">
-      <div class="eyebrow">Now Playing</div>
-      <div id="track" class="track">Nothing playing</div>
-      <div id="artist" class="artist">Music / Spotify</div>
-      <div class="progress-shell"><div id="progress-bar" class="progress-fill"></div></div>
-      <div class="music-bottom">
-        <div class="controls"><span>◀◀</span><span id="play-state">▶</span><span>▶▶</span></div>
-        <div class="music-meta"><span id="source">—</span><span id="elapsed">00:00 / 00:00</span></div>
+    <section id="usage-card" class="usage-card classic-box">
+      <div class="usage-head">
+        <span class="usage-title">USAGE</span>
+        <span id="usage-total" class="usage-total">7D —</span>
       </div>
-    </div>
-  </section>
 
-  <section class="stats">
-    <div class="stat classic-box">
-      <div class="stat-icon">▣</div><div class="stat-label">CPU</div>
-      <div id="cpu" class="stat-value">--%</div>
-      <div class="mini-meter"><div id="cpu-bar" class="mini-fill"></div></div>
-    </div>
-    <div class="stat classic-box">
-      <div class="stat-icon">▥</div><div class="stat-label">RAM</div>
-      <div id="ram" class="stat-value">--%</div>
-      <div class="mini-meter"><div id="ram-bar" class="mini-fill"></div></div>
-    </div>
-    <div class="stat classic-box">
-      <div class="stat-icon">▤</div><div class="stat-label">SSD</div>
-      <div id="ssd" class="stat-value">-- GB</div>
-      <div class="mini-meter"><div id="ssd-bar" class="mini-fill"></div></div>
-    </div>
-    <div class="stat classic-box">
-      <div class="stat-icon">⌁</div><div class="stat-label">NET</div>
-      <div id="net" class="stat-value">--</div>
-      <div class="mini-meter"><div id="net-bar" class="mini-fill"></div></div>
-    </div>
-  </section>
+      <article class="provider" data-provider="claude">
+        <div class="provider-head">
+          <span class="provider-name">CLAUDE CODE</span>
+          <span class="provider-stat"><span class="provider-stat-label">TODAY</span><span id="claude-today" class="provider-stat-value">$—</span></span>
+          <span class="provider-stat"><span class="provider-stat-label">7D</span><span id="claude-week" class="provider-stat-value">$—</span></span>
+        </div>
+        <div id="claude-bars" class="provider-bars"></div>
+        <div class="provider-foot">
+          <span id="claude-tokens">— TOK</span>
+          <span id="claude-sessions">— SESS</span>
+        </div>
+      </article>
 
-  <footer class="footer">
-    <span>Wokyintosh — A Mac System Monitor for Team Wokyis, by Salar Farahani ;-)</span>
-    <span>Version: 1.0 (Sep. 2026)</span>
-  </footer>
+      <article class="provider" data-provider="opencode">
+        <div class="provider-head">
+          <span class="provider-name">OPENCODE</span>
+          <span class="provider-stat"><span class="provider-stat-label">TODAY</span><span id="opencode-today" class="provider-stat-value">$—</span></span>
+          <span class="provider-stat"><span class="provider-stat-label">7D</span><span id="opencode-week" class="provider-stat-value">$—</span></span>
+        </div>
+        <div id="opencode-bars" class="provider-bars"></div>
+        <div class="provider-foot">
+          <span id="opencode-tokens">— TOK</span>
+          <span id="opencode-sessions">— SESS</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="stats">
+      <div class="stat classic-box">
+        <div class="stat-icon">▣</div>
+        <div class="stat-label">CPU</div>
+        <div id="cpu" class="stat-value">--%</div>
+        <div class="meter"><div id="cpu-bar" class="meter-fill"></div></div>
+      </div>
+      <div class="stat classic-box">
+        <div class="stat-icon">▥</div>
+        <div class="stat-label">RAM</div>
+        <div id="ram" class="stat-value">--%</div>
+        <div class="meter"><div id="ram-bar" class="meter-fill"></div></div>
+      </div>
+      <div class="stat classic-box">
+        <div class="stat-icon">▤</div>
+        <div class="stat-label">DISK</div>
+        <div id="ssd" class="stat-value">-- GB</div>
+        <div class="meter"><div id="ssd-bar" class="meter-fill"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <button id="settings-btn" class="settings-btn" type="button" title="Settings">⚙</button>
+
+  <div id="settings" class="settings hidden">
+    <div class="settings-card classic-box">
+      <div class="settings-title">Wokyintosh</div>
+
+      <div class="settings-sub">Design</div>
+      <div class="choice-list design-list">
+        <button data-design="studio" type="button">Studio</button>
+        <button data-design="compact" type="button">Compact 1984</button>
+        <button data-design="bondi" type="button">Bondi 1998</button>
+        <button data-design="pixel" type="button">Pixel 8-bit</button>
+      </div>
+
+      <div class="settings-sub settings-gap">Clock</div>
+      <div class="choice-list clock-list">
+        <button data-clock="digital" type="button">Digital</button>
+        <button data-clock="flip" type="button">Split-flap</button>
+      </div>
+
+      <div class="settings-sub settings-gap">Theme</div>
+      <div class="choice-list theme-list">
+        <button data-theme="auto" type="button">System (Auto)</button>
+        <button data-theme="classic" type="button">Classic Paper</button>
+        <button data-theme="platinum" type="button">Platinum</button>
+        <button data-theme="terminal" type="button">Terminal Green</button>
+        <button data-theme="next" type="button">NeXT Black</button>
+        <button data-theme="aurora" type="button">Aurora</button>
+        <button data-theme="wallpaper" type="button">Wallpaper Sync</button>
+      </div>
+
+      <div class="settings-sub settings-gap">Usage</div>
+      <div class="settings-note">Claude Code and OpenCode totals are read locally from their own session stores.</div>
+
+      <button id="settings-close" class="settings-close" type="button">Close</button>
+    </div>
+  </div>
 </main>
-
 
 <script>
 (function () {
@@ -109,7 +185,6 @@
     setTimeout(dismissBoot, 650);
   });
 
-  // Last-resort fallback: no dependency on external JavaScript.
   setTimeout(dismissBoot, 1400);
 })();
 </script>

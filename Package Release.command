@@ -29,7 +29,9 @@ fi
 echo "Step 1/2 — Building Wokyintosh…"
 echo ""
 
-"$BUILD_SCRIPT"
+# Release builds stay ad-hoc signed unless WOKY_SIGN_IDENTITY names a real
+# certificate: the local development certificate only exists on this Mac.
+WOKY_SIGN_IDENTITY="${WOKY_SIGN_IDENTITY:--}" "$BUILD_SCRIPT"
 BUILD_STATUS=$?
 
 if [ $BUILD_STATUS -ne 0 ]; then

@@ -12,9 +12,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .nonPersistent()
 
+        bridge = NativeBridge(configuration: configuration)
+
         webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = self
         webView.autoresizingMask = [.width, .height]
+        bridge.attach(webView: webView)
 
         guard let screen = NSScreen.main ?? NSScreen.screens.first else {
             showFatal("No display is available.")
@@ -72,12 +75,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        bridge = NativeBridge(webView: webView)
-        bridge.start()
+        bridge?.start()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         bridge?.stop()
+        if #available(macOS 14.2, *) {
+            AudioTapMonitor.shared.stop()
+        }
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {

@@ -15,13 +15,15 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>1.1</string>
 	<key>CFBundleVersion</key>
-	<string>2</string>
+	<string>4</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>13.0</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Wokyintosh listens to your browser's audio level (never records or stores it) to tell whether a tab is actually playing.</string>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>Wokyintosh reads the currently playing track from Music or Spotify to display Now Playing information.</string>
+	<string>Wokyintosh reads Now Playing information and playback controls from media apps — Music, Spotify, QuickTime Player, VLC and web browsers (YouTube, Netflix, etc.).</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>

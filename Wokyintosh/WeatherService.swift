@@ -17,6 +17,7 @@ final class WeatherService: NSObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
     private var completion: ((WeatherData) -> Void)?
     private var timeoutWorkItem: DispatchWorkItem?
+    private var settled = false
 
     override init() {
         super.init()
@@ -26,6 +27,7 @@ final class WeatherService: NSObject, CLLocationManagerDelegate {
 
     func current(completion: @escaping (WeatherData) -> Void) {
         self.completion = completion
+        settled = false
 
         let status = manager.authorizationStatus
         if status == .notDetermined {
@@ -69,10 +71,18 @@ final class WeatherService: NSObject, CLLocationManagerDelegate {
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         if manager.authorizationStatus == .denied || manager.authorizationStatus == .restricted {
             fallbackToIP()
+        } else if manager.authorizationStatus == .authorized
+                    || manager.authorizationStatus == .authorizedAlways {
+            // The first request usually fails while the permission dialog is up;
+            // ask again now that a fix is actually possible.
+            settled = false
+            timeoutWorkItem?.cancel()
+            manager.requestLocation()
         }
     }
 
     private func fallbackToIP() {
+        guard !settled else { return }
         guard let url = URL(string: "https://ipwho.is/") else {
             finishOffline()
             return
@@ -98,6 +108,7 @@ final class WeatherService: NSObject, CLLocationManagerDelegate {
     }
 
     private func fetchWeather(latitude: Double, longitude: Double, locationName: String) {
+        guard !settled else { return }
         var c = URLComponents(string: "https://api.open-meteo.com/v1/forecast")!
         c.queryItems = [
             URLQueryItem(name: "latitude", value: String(latitude)),
@@ -137,8 +148,11 @@ final class WeatherService: NSObject, CLLocationManagerDelegate {
 
     private func finish(_ data: WeatherData) {
         DispatchQueue.main.async { [weak self] in
-            self?.completion?(data)
-            self?.completion = nil
+            guard let self, !self.settled else { return }
+            self.settled = true
+            // Keep the handler: a granted permission can deliver a better fix
+            // moments after the IP fallback already painted the card.
+            self.completion?(data)
         }
     }
 }
